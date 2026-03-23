@@ -1,0 +1,29 @@
+import threading
+def book(n):
+    print("Book name:",n)
+t1 = threading.Thread(target=book,args=("learn python",))
+t1.start()
+
+#----------multilevel threading-------------#
+def book(n):
+    print("Book name:",n)
+def Author(n):
+    print("Author name:",n)
+def learn(n):
+    print("fullstack learn in three days")
+t1 = threading.Thread(target=book,args=("learn fullstack",))
+t2 = threading.Thread(target=Author,args=("vishnu priya",))
+t3 = threading.Thread(target=learn,args=("fullstack learn in three days",))
+t1.start()
+t1.join()
+t2.start()
+t2.join()
+t3.start()
+
+#-------------daemon threading--------------------#
+def visual():
+    print("visual mode is",n)
+t1 = threading.Thread(target=visual,args=("on",))
+t1.setDaemon(True)
+print(t1.isDaemon())
+t1.start()
